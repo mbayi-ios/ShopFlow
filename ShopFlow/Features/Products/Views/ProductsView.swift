@@ -41,27 +41,32 @@ struct ProductsView : View {
                 ], spacing: 16) {
                     
                     ForEach(viewModel.products) { product in
-                        VStack(alignment: .leading, spacing: 8) {
-                            AsyncImage(url: URL(string: product.thumbnail)) { image in
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                            } placeholder: {
-                                ProgressView()
+                        NavigationLink {
+                            ProductDetailsView(product: product)
+                        }  label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                AsyncImage(url: URL(string: product.thumbnail)) { image in
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                } placeholder: {
+                                    ProgressView()
+                                }
+                                .frame(height: 150)
+                                .frame(maxWidth: .infinity)
+                                .background(Color.gray.opacity(0.1))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                
+                                Text(product.title)
+                                    .font(.headline)
+                                    .lineLimit(2)
+                                
+                                Text("$\(product.price, specifier: "%.2f")")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
                             }
-                            .frame(height: 150)
-                            .frame(maxWidth: .infinity)
-                            .background(Color.gray.opacity(0.1))
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                            
-                            Text(product.title)
-                                .font(.headline)
-                                .lineLimit(2)
-                            
-                            Text("$\(product.price, specifier: "%.2f")")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
                         }
+                        .buttonStyle(.plain)
                     }
                     
                 }
